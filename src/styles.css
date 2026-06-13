@@ -1,0 +1,158 @@
+@import "tailwindcss" source("../");
+
+:root {
+  --bg-main: #020617;
+  --bg-card: #0f172a;
+  --gold-success: #c5a059;
+  --green-tactical: #10b981;
+  --border-color: #334155;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-main);
+  color: #f8fafc;
+  font-family: system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+/* SILA Logistics Scanner Custom Classes */
+.sila-scanner-container {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.6);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sila-scanner-container:hover {
+  border-color: #475569;
+  box-shadow: 0 25px 30px -5px rgba(0, 0, 0, 0.8), 0 0 15px rgba(197, 160, 89, 0.1);
+}
+
+.scanner-header h3 {
+  color: var(--gold-success);
+  margin: 0;
+  font-size: 1.35rem;
+  letter-spacing: 0.08em;
+  font-weight: 800;
+}
+
+/* Marco del Lector de Video */
+#reader {
+  width: 100%;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: #020617;
+  border: 1px solid var(--border-color) !important;
+  position: relative;
+  min-height: 220px;
+}
+
+#reader video {
+  object-fit: cover !important;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 0.75rem;
+}
+
+/* Consola de Estado Blockchain inferior */
+.status-console {
+  background-color: #020617;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  padding: 0.85rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: #38bdf8;
+  min-height: 140px;
+  max-height: 240px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.status-line {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.2);
+  padding-bottom: 2px;
+}
+
+.status-success {
+  color: var(--green-tactical);
+}
+
+.status-pending {
+  color: #fbbf24;
+}
+
+.status-error {
+  color: #ef4444;
+}
+
+.status-info {
+  color: #38bdf8;
+}
+
+.status-warning {
+  color: #f97316;
+}
+
+/* Animations */
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 1.5s infinite;
+}
+
+@keyframes scanline {
+  0% {
+    top: 0%;
+  }
+  50% {
+    top: 100%;
+  }
+  100% {
+    top: 0%;
+  }
+}
+
+.scan-laser {
+  position: absolute;
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(to right, transparent, var(--green-tactical), transparent);
+  box-shadow: 0 0 8px var(--green-tactical);
+  animation: scanline 3s linear infinite;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Custom Scrollbar for dark console */
+.status-console::-webkit-scrollbar {
+  width: 4px;
+}
+
+.status-console::-webkit-scrollbar-track {
+  background: #020617;
+}
+
+.status-console::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 2px;
+}
+
+.status-console::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
